@@ -1,4 +1,6 @@
 """Validated, versioned task state for instance handoff."""
+from __future__ import annotations
+
 import json, math, re
 from dataclasses import asdict, dataclass, field
 from typing import Any
@@ -42,7 +44,8 @@ class ContinuumTaskState:
                 if isinstance(x,int) and abs(x)>=2**1024: raise ValueError("Recurrent state values must fit in float range")
 
     def to_dict(self):
-        self.validate(); data=asdict(self)
+        """JSON-safe payload. recurrent_state is excluded: it is stored as a separate hashed binary file."""
+        self.validate(); data=asdict(self); data["recurrent_state"]=None
         encoded=json.dumps(data,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()
         if len(encoded)>MAX_STATE_BYTES: raise ValueError("Task state exceeds 64 KiB")
         return data
@@ -52,3 +55,20 @@ class ContinuumTaskState:
         allowed={"task_id","objective","plan","completed","pending","discoveries","next_action","instance_index","revision","recurrent_state","schema_version"}
         if not isinstance(data,dict) or set(data)-allowed: raise ValueError("Unknown task-state fields")
         state=cls(**data); state.validate(); return state
+
+
+def validate_transition(previous: "ContinuumTaskState", candidate: "ContinuumTaskState") -> None:
+    """Reject checkpoints that change identity, go backwards, or silently drop critical work or findings."""
+    if candidate.task_id != previous.task_id:
+        raise ValueError("checkpoint task_id mismatch")
+    if candidate.objective != previous.objective:
+        raise ValueError("checkpoint objective mismatch")
+    if candidate.revision <= previous.revision:
+        raise ValueError("checkpoint revision must increase")
+    dropped_pending = set(previous.pending) - set(candidate.pending) - set(candidate.completed)
+    if dropped_pending:
+        raise ValueError("checkpoint dropped pending work without completing it: " + ", ".join(sorted(dropped_pending)))
+    if not set(previous.completed).issubset(candidate.completed):
+        raise ValueError("checkpoint un-completed previously completed work")
+    if not set(previous.discoveries).issubset(candidate.discoveries):
+        raise ValueError("checkpoint dropped previously recorded discoveries")
