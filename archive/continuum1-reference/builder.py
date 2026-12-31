@@ -45,6 +45,7 @@ def validate_project(project_dir):
         path=(root/item["path"]).resolve()
         if root not in path.parents or not path.is_file(): raise ValueError("Artifact missing or outside project directory")
         if hashlib.sha256(path.read_bytes()).hexdigest()!=item["sha256"]: raise ValueError("Artifact integrity failed: "+item["path"])
+        checked.append(item["path"])
     return {"valid":True,"checked_files":checked,"architecture":arch.get("architecture"),"status":manifest.get("status")}
 def build_project(model_path,projects_root,*,model_ref,name,recurrence_steps=2,state_size=None,preserve_multimodal=True):
     if not isinstance(name,str) or not NAME_RE.fullmatch(name): raise ValueError("Invalid project name")
