@@ -11,8 +11,17 @@ It currently demonstrates:
 
 It does **not** load a model, execute tools, persist data to disk, run teammates, implement recurrence, or provide a production security boundary.
 
-Run tests from the repository root:
+## Run
+
+From the repository root (Python 3.9+, no dependencies):
 
 ```bash
-python -m unittest discover -s tests -v
+make check                                   # tests + demo
+python -m unittest discover -s tests -t . -v # tests only
+python -m prototypes.python.demo             # demo only
 ```
+
+## Files
+
+- `continuum_kernel.py` — the kernel: enums, dataclasses, validators, `apply_decision`.
+- `demo.py` — runnable walkthrough of the kernel's checks.

@@ -2,6 +2,31 @@
 
 Research and prototype workspace for **Continuum 3 Native**: moving stable agent-control behaviors into the model while reducing the external runtime to the smallest reliable execution kernel.
 
+## Quick start
+
+Requirements: Python 3.9+. No third-party dependencies.
+
+```bash
+git clone https://github.com/brennaniwells/continuum-3
+cd continuum-3
+make check        # run the tests, then the end-to-end demo
+```
+
+Without `make`:
+
+```bash
+python -m unittest discover -s tests -t . -v      # tests
+python -m prototypes.python.demo                  # demo
+```
+
+Install as a package (optional):
+
+```bash
+pip install -e .
+```
+
+The demo walks through the runtime's four checks on model-proposed control data: request parsing, decision validation, checkpoint validation, and mapping a decision to a runtime instruction.
+
 ## Project direction
 
 **The model owns intelligence; the runtime owns execution.**
@@ -15,8 +40,9 @@ This repository is the source of truth for research notes, architecture decision
 - `docs/architecture.md` — target architecture, component boundaries, and invariants.
 - `research/README.md` — research questions, evidence ledger, and reading list.
 - `experiments/roadmap.md` — staged training and evaluation plan.
-- `prototypes/python/` — small, testable reference implementations.
+- `prototypes/python/` — small, testable reference implementations (`continuum_kernel.py`, `demo.py`).
 - `tests/` — prototype tests.
+- `archive/continuum1-reference/` — preserved Continuum-1 scaffold, kept for parity testing. Not production code.
 
 ## Status
 

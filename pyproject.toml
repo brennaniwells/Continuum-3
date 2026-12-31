@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "continuum3-prototypes"
+version = "0.1.0"
+description = "Reference prototypes for the Continuum 3 Native model/runtime boundary"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["prototypes*"]
