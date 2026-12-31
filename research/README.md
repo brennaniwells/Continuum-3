@@ -4,6 +4,10 @@
 
 Determine which Continuum 3 behaviors can be reliably internalized into model weights or architecture, which require external runtime services, and what training and evaluation evidence is needed before adoption.
 
+## Research documents
+
+- [Continuum Harness and Model-Native Architecture Research](continuum-harness-native/README.md) — synthesis of the original Continuum harness, preserved Continuum-1 scaffold, model-native training and architecture directions, runtime boundary, related research, and staged migration plan.
+
 ## Working conclusions
 
 | Capability | Likely model-native? | Runtime still needed? |
